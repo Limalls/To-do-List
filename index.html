@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Eclipse Tasks</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<div class="eclipse">
+
+  <header>
+    <p class="header-title">Eclipse Tasks</p>
+    <h1>Minhas<br>Tarefas</h1>
+    <div class="stats-row">
+      <div class="stat">
+        <span class="stat-num" id="totalCount">0</span>
+        <span class="stat-label">Total</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" id="pendingCount">0</span>
+        <span class="stat-label">Pendentes</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" id="doneCount">0</span>
+        <span class="stat-label">Concluídas</span>
+      </div>
+    </div>
+  </header>
+
+
+  <div class="input-row-extras">
+    <span class="priority-label">Prioridade:</span>
+    <div class="prio-chips">
+      <button class="prio-chip active" data-p="low">Baixa</button>
+      <button class="prio-chip " data-p="medium">Média</button>
+      <button class="prio-chip" data-p="high">Alta</button>
+    </div>
+  </div>
+
+  <div class="input-wrapper">
+    <input
+      class="task-input"
+      id="taskInput"
+      type="text"
+      placeholder="Adicionar nova tarefa"
+      maxlength="120"
+    />
+    <button class="add-btn" id="addBtn" aria-label="Adicionar tarefa">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="12" y1="5" x2="12" y2="19"/>
+        <line x1="5" y1="12" x2="19" y2="12"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span>Progresso</span>
+      <span id="progressPct">0%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill" style="width:0%"></div>
+    </div>
+  </div>
+
+  <div class="filters">
+    <button class="filter-btn active" data-filter="all">Todas</button>
+    <button class="filter-btn" data-filter="pending">Pendentes</button>
+    <button class="filter-btn" data-filter="done">Concluídas</button>
+  </div>
+
+  <div class="task-list" id="taskList"></div>
+
+
+  <div class="empty-state" id="emptyState">
+
+    <p>Nenhuma tarefa aqui ainda.<br>Adicione algo acima!</p>
+  </div>
+
+  <div class="bottom-actions">
+    <button class="clear-btn" id="clearDone">Limpar concluídas</button>
+  </div>
+
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
